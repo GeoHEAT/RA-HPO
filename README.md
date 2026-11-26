@@ -203,9 +203,9 @@ of a comparison cover the same band.
 |---|---|---|
 | Trace comparisons with full-domain FDTD and the exact solution | `python tools/plot_traces.py` | `output/figures/Traces_*.pdf`, `output/metrics/trace_metrics.csv` |
 | Accuracy and roughness metrics, misfit decomposition, no-borehole control, domain truncation, incidence spread | `python tools/accuracy_metrics.py` | `output/metrics/accuracy_metrics.csv` and five further tables |
-| Rows of Tables 2 and 3 | `python tools/make_tables.py` | printed as LaTeX |
-| Discretization convergence (Supplementary Table S1) | `python tools/convergence.py --check` | `output/metrics/convergence.csv` |
-| Multi-offset gather (Supplementary Table S2 and figure) | `python tools/gather.py` | `output/metrics/gather.csv`, `output/figures/Traces_gather.pdf` |
+| Rows of Tables 1 and 2 | `python tools/make_tables.py` | printed as LaTeX |
+| Discretization convergence (Supplementary Table S2) | `python tools/convergence.py --check` | `output/metrics/convergence.csv` |
+| Multi-offset gather (Supplementary Table S3 and figure) | `python tools/gather.py` | `output/metrics/gather.csv`, `output/figures/Traces_gather.pdf` |
 | Two-medium equivalent-source propagation | `python tools/plot_two_medium.py` | `output/figures/Traces_two_medium.pdf`, `output/metrics/trace_metrics_two_medium.csv` |
 | Coda of the heterogeneous fractures | `python tools/coda_metrics.py` | `output/metrics/coda_metrics.csv` |
 | Refined-grid FDTD reference | `python tools/refined_reference.py` | `output/metrics/refined_reference.csv`, `output/metrics/refined_reference_box_check.csv` |
@@ -215,7 +215,7 @@ of a comparison cover the same band.
 | Gather accuracy against offset, with the dipping fractures (Figure 8) | `python tools/gather_metrics.py --dipping` | `output/figures/Gather_metrics.pdf` |
 | Constant-offset profile: valid positions, cases, and the reduction of its traces | `python tools/profile_scene.py --audit`, `--cases cases_profile.tsv`, `--sum --out output/metrics` | `cases_profile.tsv`, `output/metrics/profile_peaks.csv` |
 | Profile figure: scene, RA-HPO radargram, difference from the calibrated dipole (Figure 9) | `python tools/profile_figure.py` | `output/figures/Profile_dipping.pdf` |
-| Thickness of the FDTD slabs as gprMax 3.1.7 builds them (Supplementary Table S12) | `python tools/voxel_thickness.py` | printed |
+| Thickness of the FDTD slabs as gprMax 3.1.7 builds them (Supplementary Table S7) | `python tools/voxel_thickness.py` | printed |
 | One-voxel slice test of that rule | `python tools/slice_test.py --write DIR`, gprMax on its three models, then `--analyze DIR` | printed |
 | Angular transfer of the water-filled borehole (cylinder solution) | `python tools/borehole_transfer.py` | printed |
 | Ray-aligned propagation test | `python tools/validate_propagation.py Ez` (also `Ex`, `Ey`) | `output/propagation/` |

@@ -10,7 +10,7 @@ exercise the de-embedding of the plane field from its recording medium and its r
 into the host (ra_hpo.py --plane_epsr).
 
 The FDTD reference, the direct-wave subtraction, the evaluation window and the metrics are
-those of plot_traces.py, so the numbers are comparable with Table 2.
+those of plot_traces.py, so the numbers are comparable with Table 1.
 
 Cases (cases.py): finite_planar_arms (matched), two_medium_eps6, two_medium_eps12.
 Outputs: output/figures/Traces_two_medium.pdf and output/metrics/trace_metrics_two_medium.csv.

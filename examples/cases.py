@@ -113,7 +113,7 @@ def _corrugated(tag: str, a: float) -> Case:
 
 
 CASES: list[Case] = [
-    # Single-trace validation (Table 2)
+    # Single-trace validation (Table 1)
     Case("infinite_planar", "Infinite planar", "accuracy", PLANE_NOBH,
          ("--planethick", "0.02", "--fracture_extent", "-3", "13", "-3", "13",
           "--edge_taper", "3"),
@@ -137,7 +137,7 @@ CASES: list[Case] = [
     _heterogeneous("Lc1", "1.0"),
     _heterogeneous("Lc4", "4.0"),
 ]
-# Roughness study (Table 3); A = 0.25 m is also the corrugated row of Table 2
+# Roughness study (Table 2); A = 0.25 m is also the corrugated row of Table 1
 CASES += [_corrugated(tag, a) for tag, a in AMPLITUDES]
 # Two-medium propagation: planes recorded in eps_r = 6 and 12, re-radiated into eps_r = 9
 CASES += [Case(f"two_medium_eps{e}", f"Plane recorded in eps_r = {e}", "two_medium",
@@ -165,7 +165,7 @@ CASES += [Case("incidence_band", "Piecewise concave, band-averaged incidence", "
           Case("incidence_perfreq", "Piecewise concave, incidence per frequency", "incidence",
                PLANE_BH, ("--fracture_type", "piecewise_yz", "--element_area", "projected",
                           "--incidence", "perfreq"))]
-# Discretization convergence (Supplementary Table S1), projected element areas
+# Discretization convergence (Supplementary Table S2), projected element areas
 CONVERGENCE_SHAPES = {"planar": ("--fracture_type", "planar"),
                       "corrugated": ("--fracture_type", "sinusoidal_3d", "--amplitude", "0.25")}
 ELEMENT_SIZES = [("0pt005", 0.005), ("0pt01", 0.01), ("0pt02", 0.02), ("0pt04", 0.04),

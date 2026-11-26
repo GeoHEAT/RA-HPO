@@ -1,7 +1,7 @@
-"""Rows of Tables 2 and 3 of the paper, printed as LaTeX from output/metrics/accuracy_metrics.csv.
+"""Rows of Tables 1 and 2 of the paper, printed as LaTeX from output/metrics/accuracy_metrics.csv.
 
-Table 2 (accuracy): chi, NRMSE and peak ratio of the nine single traces, plus the range of the
-Pearson correlation. Table 3 (roughness): the corrugation amplitude A, the peak-to-peak
+Table 1 (accuracy): chi, NRMSE and peak ratio of the nine single traces, plus the range of the
+Pearson correlation. Table 2 (roughness): the corrugation amplitude A, the peak-to-peak
 amplitude 2A/lambda, the RMS slope m_rms = A sqrt(k_y^2 + k_z^2) / 2, the largest local slope
 atan(A max(k_y, k_z)) in degrees, the smallest radius of curvature R_c = 1 / (A k_y^2) and k R_c,
 with k_y = pi/2, k_z = 3 pi/8 and lambda = 1.0 m, then peak ratio, r, chi and NRMSE. Also prints
@@ -23,7 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from examples.cases import METRICS_DIR  # noqa: E402
-ACCURACY = [  # Table 2 label -> case name in the CSV
+ACCURACY = [  # Table 1 label -> case name in the CSV
     ("Infinite planar", "Infinite planar"),
     ("Finite planar", "Finite planar"),
     ("Finite planar, cylindrical antennas", "Finite planar, antenna arms"),
@@ -43,7 +43,7 @@ def main() -> int:
     ap.add_argument("--csv", default=str(METRICS_DIR / "accuracy_metrics.csv"))
     rows = {r["case"]: r for r in csv.DictReader(open(ap.parse_args().csv))}
 
-    print("% Table 2 rows")
+    print("% Table 1 rows")
     rs = []
     for label, key in ACCURACY:
         r = rows[key]
@@ -52,7 +52,7 @@ def main() -> int:
               f"{float(r['peak_ratio']):.2f} \\\\")
     print(f"% correlation range {min(rs):.4f} to {max(rs):.4f}\n")
 
-    print("% Table 3 rows")
+    print("% Table 2 rows")
     planar = float(rows["Finite planar"]["chi_pct"])
     limit = None
     for a in AMPLITUDES:

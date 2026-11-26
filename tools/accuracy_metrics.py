@@ -14,8 +14,8 @@ d is the reference (FDTD unless stated) and p the compared trace. chi_s equals s
 with c the uncentered correlation of p and d. chi is also evaluated over 100 to 250 ns, to show
 that it does not depend on the window once the window contains the response.
 
-Groups (output/metrics/accuracy_metrics.csv): the single traces of Table 2 ("accuracy") and the
-corrugation amplitudes of Table 3 ("roughness"); the plane recorded without the borehole
+Groups (output/metrics/accuracy_metrics.csv): the single traces of Table 1 ("accuracy") and the
+corrugation amplitudes of Table 2 ("roughness"); the plane recorded without the borehole
 ("control"); the sixteen receivers of the gather; the two-medium runs; FDTD and RA-HPO against
 the exact solution of the infinite case ("exact"); a pure delay or amplitude offset of the
 finite planar FDTD trace, which shows the scale of chi ("calibration"); the plane computed on a

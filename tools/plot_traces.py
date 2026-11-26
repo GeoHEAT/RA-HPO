@@ -1,7 +1,7 @@
 """
 Single-trace comparisons between full-domain gprMax and RA-HPO.
 
-For every case of Tables 2 and 3 (cases.py, groups "accuracy" and "roughness") the script
+For every case of Tables 1 and 2 (cases.py, groups "accuracy" and "roughness") the script
   1. reads the gprMax receiver trace (Ez), passes it through the synthesis window of the solver
      (band_match, as every reference trace and the exact trace), and subtracts the direct-wave run of the same model
      without the fracture, giving the scattered response (skipped for the infinite case,

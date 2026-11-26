@@ -1,5 +1,5 @@
 """
-Multi-offset gather: Supplementary Table S2 and the gather figure.
+Multi-offset gather: Supplementary Table S3 and the gather figure.
 
 The finite planar fracture is computed for sixteen receivers on the borehole axis, every RA-HPO
 trace from the one reference plane by axial shift (cases gather_z*), against one FDTD run that
@@ -49,7 +49,7 @@ def check_positions() -> None:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Multi-offset gather: Table S2 and the figure.")
+    ap = argparse.ArgumentParser(description="Multi-offset gather: Table S3 and the figure.")
     ap.add_argument("--no-figure", action="store_true")
     a = ap.parse_args()
     check_positions()

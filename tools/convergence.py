@@ -1,5 +1,5 @@
 """
-Discretization convergence of the analytic stage (Supplementary Table S1).
+Discretization convergence of the analytic stage (Supplementary Table S2).
 
 Two sweeps, each run for the finite planar and the biaxial corrugated (A = 0.25 m) fracture
 (cases.py, group "convergence"):
@@ -16,7 +16,7 @@ The metric
 Both traces are linearly interpolated onto 2001 uniform points over 100 to 200 ns, then
     NRMSE      = rms(p - d) / (max d - min d) * 100 %
     Pearson r, peak ratio max|d|/max|p|, peak-time difference, and
-    chi        = ||p - d|| / ||d|| * 100 %   (the value Table S1 reports)
+    chi        = ||p - d|| / ||d|| * 100 %   (the value Table S2 reports)
 The reference d is the finer trace.
 
 Richardson extrapolation
@@ -29,7 +29,7 @@ p_k = log2(d_{k+1} / d_k).
 
 Usage
 -----
-    python tools/convergence.py            # print Table S1, the orders and the estimates
+    python tools/convergence.py            # print Table S2, the orders and the estimates
     python tools/convergence.py --check    # exit non-zero unless every value of the paper is reproduced
 """
 from __future__ import annotations
@@ -62,7 +62,7 @@ PAPER = {
     "orders_plane_spacing": {"planar": (1.97, 1.86), "corrugated": (2.00, 2.14)},
     "richardson_pct": {("element size", "planar"): 6.4e-3, ("element size", "corrugated"): 5.1e-3,
                        ("plane spacing", "planar"): 1.5e-1, ("plane spacing", "corrugated"): 2.2e-1},
-    # chi of the method against FDTD (Table 2) for the two swept geometries, the yardstick of
+    # chi of the method against FDTD (Table 1) for the two swept geometries, the yardstick of
     # "about five hundred times" (element size) and "at least fifteen times" (plane spacing)
     "method_chi_pct": {"planar": 3.4, "corrugated": 3.5},
 }
@@ -111,7 +111,7 @@ def write_csv(path: Path) -> None:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Discretization convergence (Supplementary Table S1).")
+    ap = argparse.ArgumentParser(description="Discretization convergence (Supplementary Table S2).")
     ap.add_argument("--check", action="store_true",
                     help="exit non-zero unless every value of the paper is reproduced")
     ap.add_argument("--out-csv", default=str(METRICS_DIR / "convergence.csv"))
@@ -124,7 +124,7 @@ def main() -> int:
         return 2
     ok = True
 
-    print("Supplementary Table S1: chi % against the finest level of each sweep\n")
+    print("Supplementary Table S2: chi % against the finest level of each sweep\n")
     for axis, pre, lv in AXES:
         print(f"  {axis}")
         print(f"    {'level':>7}  {'planar':>9}  {'corrugated':>10}")
@@ -170,7 +170,7 @@ def main() -> int:
             print(f"  {axis:14s} {shape:11s} {d[k]:11.6f} {nominal:10.3e} "
                   f"{d[k] / (1 - 2 ** -p_loc):10.3e} {p_loc:6.2f}  {want:.1e} {'OK' if good else 'MISMATCH'}")
 
-    print("\nHeadroom: chi of the method (Table 2) over the extrapolated error, same geometry\n")
+    print("\nHeadroom: chi of the method (Table 1) over the extrapolated error, same geometry\n")
     head = {key: PAPER["method_chi_pct"][key[1]] / e for key, e in est.items()}
     for (axis, shape), h in head.items():
         print(f"  {axis:14s} {shape:11s} {h:9.1f}x")
